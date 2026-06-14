@@ -1,0 +1,97 @@
+======================================================================
+SETUP AND INSTALLATION GUIDE: AUTOGUARD-PRO SECURITY SYSTEM
+======================================================================
+Course: SCO 444: PROJECT
+Student: Gisore Lawring
+Reg No: E136/0633/2022
+Supervisor: Dr. Eric Araka
+
+This document outlines the step-by-step instructions required to clone, 
+configure, and execute the Web-Based Security Management System.
+
+PREREQUISITES:
+Ensure that you have Node.js (v18 or higher) and MySQL Server (v8 or 
+higher) installed on your system before proceeding.
+
+----------------------------------------------------------------------
+STEP 1: DATABASE SETUP
+----------------------------------------------------------------------
+1. Open your preferred MySQL client (e.g., MySQL Workbench, Command Line,
+   or phpMyAdmin).
+2. Execute the following SQL command to initialize the project database:
+   
+   CREATE DATABASE autoguard_pro_db;
+
+3. Locate the 'database.sql' dump file inside the "Mysql/" directory 
+   on this CD.
+4. Import/execute this 'database.sql' file into the newly created 
+   'autoguard_pro_db' database to populate the schemas and tables.
+
+----------------------------------------------------------------------
+STEP 2: BACKEND SERVER SETUP
+----------------------------------------------------------------------
+1. Open a terminal or command prompt window and navigate to the 
+   backend directory:
+   
+   cd manson-backend
+
+2. Install the necessary system dependencies by running:
+   
+   npm install
+
+3. Note on Environment Configuration:
+   A functional, pre-configured '.env' configuration file has been 
+   intentionally left in the root of the 'manson-backend' directory to 
+   facilitate immediate testing. If you need to replicate or verify 
+   the configurations, ensure your environment variables are set as follows:
+   
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=your_mysql_password
+   DB_NAME=autoguard_pro_db
+   PORT=5001
+   JWT_SECRET=your_long_random_secret_key_here
+   FRONTEND_URL=http://localhost:5173
+   VITE_API_URL=http://localhost:5001/api
+
+4. Launch the local API execution service by running:
+   
+   node server.js
+
+   The backend application will start running on: http://localhost:5001
+
+----------------------------------------------------------------------
+STEP 3: FRONTEND USER INTERFACE SETUP
+----------------------------------------------------------------------
+1. Keeping the backend terminal running, open a separate terminal window.
+2. Navigate to the client user interface directory:
+   
+   cd manson-frontend
+
+3. Install the frontend interface dependencies by executing:
+   
+   npm install
+
+4. Spin up the Vite local web development server:
+   
+   npm run dev
+
+   The user interface interface will start running on: http://localhost:5173
+
+----------------------------------------------------------------------
+STEP 4: SYSTEM TESTING CREDENTIALS
+----------------------------------------------------------------------
+To test the features of the application using full system administrator 
+privileges, log in using the following default account profile:
+
+   Email Address: admin@manson.com
+   Password:      admin123
+
+======================================================================
+ADDITIONAL NOTES:
+- The 'node_modules' folders have been cleared out to compress the space 
+  on this disk. Running 'npm install' as directed above will rebuild them.
+- A full copy of this source code archived into a single '.zip' file is 
+  provided alongside the open folders as a backup measure.
+======================================================================
