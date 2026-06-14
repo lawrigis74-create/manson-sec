@@ -1,0 +1,601 @@
+/* ====================== TAILWIND v4 IMPORT ====================== */
+@import "tailwindcss";
+
+/* Required for dark mode support with .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ====================== BASE STYLES ====================== */
+@layer base {
+  :root {
+    --primary: #4ade80;
+    --primary-dark: #22c55e;
+    --primary-darker: #16a34a;
+    --primary-light: #86efac;
+    --bg-dark: #02140b;
+    --bg-darker: #052e16;
+    --card: #0a3d21;
+    --border: #14532d;
+    --text: #f1f1f1;
+    --text-muted: #a1a1aa;
+    --text-light: #d1fae5;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+    --info: #3b82f6;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: none;
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.25);
+  }
+
+  ::selection {
+    background: rgba(74, 222, 128, 0.35);
+    color: white;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ====================== COMPONENT STYLES ====================== */
+@layer components {
+  /* Cards */
+  .card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    padding: 1.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: all 0.4s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(74, 222, 128, 0.5);
+    box-shadow: 0 25px 50px -12px rgba(74, 222, 128, 0.15);
+    transform: translateY(-3px);
+  }
+
+  .glass-card {
+    background: rgba(10, 61, 33, 0.65);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Auth Layout */
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(10, 61, 33, 0.95);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 2px solid var(--border);
+    border-radius: 2rem;
+    padding: 2.5rem;
+    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.7);
+    transition: all 0.5s ease;
+  }
+
+  .auth-card:hover {
+    border-color: rgba(74, 222, 128, 0.6);
+    box-shadow: 0 0 60px rgba(74, 222, 128, 0.25);
+  }
+
+  .auth-title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  .auth-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Form Elements */
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background-color: rgba(5, 46, 22, 0.7);
+    border: 1.5px solid var(--border);
+    border-radius: 1.25rem;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+    background-color: rgba(5, 46, 22, 0.85);
+  }
+
+  .input-group {
+    position: relative;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .form-input-with-icon {
+    padding-left: 3.25rem;
+  }
+
+  /* Buttons */
+  .btn {
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 0.875rem 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    color: #052e16;
+    font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgba(74, 222, 128, 0.3);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary-darker));
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(74, 222, 128, 0.4);
+  }
+
+  /* Badges & Alerts */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .alert {
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: all 0.4s ease;
+  }
+
+  /* Register Split Layout */
+  .register-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--bg-darker), var(--bg-dark));
+  }
+
+  @media (min-width: 1024px) {
+    .register-wrapper {
+      flex-direction: row;
+    }
+  }
+
+  .left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(74, 222, 128, 0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .company-logo {
+    width: 13rem;
+    height: 13rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 45px rgba(74, 222, 128, 0.75)) 
+            drop-shadow(0 15px 35px rgba(0, 0, 0, 0.6));
+    transition: all 0.5s ease;
+  }
+
+  .company-logo:hover img {
+    transform: scale(1.09) rotate(5deg);
+    filter: drop-shadow(0 0 70px rgba(74, 222, 128, 0.9)) 
+            drop-shadow(0 20px 45px rgba(0, 0, 0, 0.7));
+  }
+
+  .company-name {
+    font-size: 2.85rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #4ade80, #86efac);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.04em;
+    text-shadow: 0 0 40px rgba(74, 222, 128, 0.65);
+  }
+
+  .right-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+}
+
+/* ====================== CUSTOM UTILITIES (Top-level for Tailwind v4) ====================== */
+/* Custom thin scrollbar utility */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 20px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--primary) 80%, black);
+  }
+}
+
+/* Other utilities */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(to right, #4ade80, #86efac);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 35px rgba(74, 222, 128, 0.3);
+  }
+}
+
+/* ====================== RESPONSIVE ADJUSTMENTS ====================== */
+@layer components {
+  @media (min-width: 1024px) {
+    .company-logo {
+      width: 17rem;
+      height: 17rem;
+    }
+    .company-name {
+      font-size: 3.75rem;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .company-logo {
+      width: 11rem;
+      height: 11rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .company-logo {
+      width: 9rem;
+      height: 9rem;
+      margin-bottom: 1.75rem;
+    }
+    .company-name {
+      font-size: 2.25rem;
+    }
+    .auth-card {
+      padding: 2rem 1.5rem;
+      max-width: 95%;
+    }
+  }
+}
+
+/* ====================== LANDING PAGE SPECIFIC STYLES ====================== */
+@layer components {
+  .landing-header {
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .landing-subheader {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Note: ".System Access by Role" was invalid CSS - left as comment */
+  /* .System Access by Role { ... } */
+
+  .guard-zone,
+  .staff-zone,
+  .management-zone {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    padding: 1.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .management-zone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+/* ====================== LANDING PAGE ROLE CARDS ====================== */
+@layer components {
+  .role-section {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+  }
+
+  .role-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: white;
+  }
+
+  .role-card {
+    background-color: #0f2e1f;
+    border: 1px solid #1f4a35;
+    border-radius: 1.25rem;
+    padding: 2.25rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+
+  .role-card:hover {
+    border-color: #4ade80;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -10px rgba(74, 222, 128, 0.25);
+  }
+
+  .role-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .role-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .role-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  .role-card h3 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+  }
+
+  .role-description {
+    color: #9ca3af;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .guard-card { border-left: 5px solid #10b981; }
+  .staff-card { border-left: 5px solid #f59e0b; }
+  .management-card { border-left: 5px solid #ef4444; }
+}
+
+/* ====================== ADDITIONAL STYLES (Header, Login, Footer, etc.) ====================== */
+header {
+  background-color: #0a0a0a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3) !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a1f0f;
+}
+
+header > div {
+  background-color: #0a0a0a !important;
+  font-size: larger !important;
+}
+
+.landing-page {
+  background: #0a1f0f;
+}
+
+/* Login Pages */
+.login-container {
+  min-height: 100vh;
+  background: #0a1f0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(15, 46, 31, 0.95);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 2rem;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: all 0.4s ease;
+}
+
+/* ... (rest of your login, footer, and animation styles remain unchanged) ... */
+
+.footer-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 12px;
+  width: 100%;
+  max-width: 1280px;
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 50;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.group:hover .footer-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(4px);
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-scroll {
+  display: flex;
+  animation: scroll 40s linear infinite;
+  width: max-content;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Optional: Smooth theme transition */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

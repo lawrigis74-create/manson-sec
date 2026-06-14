@@ -1,0 +1,235 @@
+/* ==================== ROLE CARDS ==================== */
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  
+}
+
+.role-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+}
+
+.card-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover .card-icon {
+  transform: scale(1.1);
+}
+
+.card-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover .card-title {
+  color: #10b981;
+}
+
+/* Specific Card Colors */
+.guard-card:hover {
+  border-color: #10b981;
+}
+
+.staff-card:hover {
+  border-color: #fbbf24;
+}
+
+.management-card:hover {
+  border-color: #ef4444;
+}
+
+/* ==================== FOOTER DROPDOWNS ==================== */
+.footer-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.75rem;
+  width: 100%;
+  background: #0a1f0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.75rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 50;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+}
+
+.group:hover .footer-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Add this to your CSS file */
+.animate-scroll {
+  animation: scroll 35s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.nav-btn {
+  padding: 10px 16px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.nav-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.role-card-ui {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.role-card-ui:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+.emerald { color: #10b981; }
+.amber { color: #f59e0b; }
+.red { color: #ef4444; }
+
+.modal {
+  position: fixed;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+.modal-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.modal-item {
+  padding: 8px;
+  background: #f9fafb;
+  margin-bottom: 5px;
+  border-radius: 6px;
+}
+.modal-close {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: black;
+  color: white;
+  border-radius: 6px;
+}
+
+.gallery-img {
+  width: 250px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.footer-box {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.footer-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer-text {
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.footer-list {
+  font-size: 14px;
+  color: #374151;
+}
+
+.footer-sub {
+  font-size: 13px;
+  color: #9ca3af;
+}
+.zone-table-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.zone-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+}
+
+.zone-table th,
+.zone-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.zone-table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.county-cell {
+  font-weight: bold;
+  color: #d32f2f;
+  text-transform: uppercase;
+}
+
+/* Optional: Highlight satellite counties */
+.zone-table tr:nth-child(n+10) td {
+  background-color: #f9f9f9;
+}
